@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>تسليم — خدمة إرسال webhooks</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='24' font-size='24'%3E%F0%9F%93%A4%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1><span class="dot"></span> تسليم</h1>
+        <p class="muted small">خدمة إرسال webhooks مع طابور دائم، إعادة محاولة، وطابور أموات</p>
+      </div>
+      <button id="publish" class="primary">أرسل حدث تجريبي</button>
+    </header>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>عمليات التسليم</h2>
+        <div class="filters" id="filters">
+          <button class="chip active" data-status="">الكل</button>
+          <button class="chip" data-status="pending">في الانتظار</button>
+          <button class="chip" data-status="delivered">تم</button>
+          <button class="chip" data-status="dead">ميتة</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الحدث</th>
+              <th>الوجهة</th>
+              <th>الحالة</th>
+              <th>المحاولات</th>
+              <th>المحاولة القادمة</th>
+              <th>آخر خطأ</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
