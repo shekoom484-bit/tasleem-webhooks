@@ -1,3 +1,5 @@
+[![CI](https://github.com/shekoom484-bit/tasleem-webhooks/actions/workflows/ci.yml/badge.svg)](https://github.com/shekoom484-bit/tasleem-webhooks/actions/workflows/ci.yml)
+
 # Tasleem — durable webhook delivery service (Node.js)
 
 **English summary:** A webhook delivery service built with Express 5 and SQLite (`node:sqlite`). Events are published once and fanned out to every registered endpoint; a worker claims due deliveries atomically, signs each request with HMAC-SHA256, retries failures with exponential backoff and jitter, keeps ordering per endpoint, moves exhausted deliveries to a dead-letter queue, and can replay them. 10 tests run the real worker against a real HTTP receiver.
